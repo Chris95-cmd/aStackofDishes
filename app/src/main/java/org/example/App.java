@@ -4,11 +4,33 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        DishStack stack = new DishStack(3);
+
+        System.out.println("Size at start: " + stack.size());
+
+        stack.push(new Dish("Plate"));
+        stack.push(new Dish("Bowl"));
+        stack.push(new Dish("Saucer"));
+        System.out.println("Size after 3 pushes: " + stack.size());
+
+        stack.push(new Dish("Mug"));
+        System.out.println("Size after trying to push onto a full stack: " + stack.size());
+
+        System.out.println("Top dish: " + stack.peek().description);
+        System.out.println("Size after peek (unchanged): " + stack.size());
+
+        while (stack.size() > 0) {
+            Dish removed = stack.pop();
+            System.out.println("Popped: " + removed.description);
+        }
+
+        stack.pop();
+
+        stack.push(new Dish("Plate"));
+        stack.push(new Dish("Bowl"));
+        System.out.println("Size before clear: " + stack.size());
+        stack.clear();
+        System.out.println("Size after clear: " + stack.size());
     }
 }
